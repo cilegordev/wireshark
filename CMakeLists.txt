@@ -4208,8 +4208,6 @@ endif()
 
 install(FILES "${CMAKE_BINARY_DIR}/resources/wireshark.pc"
 	DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig
-	COMPONENT "Development"
-	EXCLUDE_FROM_ALL
 )
 
 install(
