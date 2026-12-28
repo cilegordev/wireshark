@@ -2894,7 +2894,7 @@ void LograyMainWindow::connectAnalyzeMenuActions()
 
     connect(main_ui_->actionAnalyzeShowPacketBytes, &QAction::triggered, this, [=]() {
         ShowPacketBytesDialog *spbd = new ShowPacketBytesDialog(*this, capture_file_);
-        spbd->addCodecs(text_codec_map_);
+        spbd->addCodecs();
         spbd->show();
     });
 
@@ -2992,7 +2992,7 @@ void LograyMainWindow::openFollowStreamDialog(int proto_id, unsigned stream_num,
     FollowStreamDialog *fsd = new FollowStreamDialog(*this, capture_file_, proto_id);
     connect(fsd, &FollowStreamDialog::updateFilter, this, &LograyMainWindow::filterPackets);
     connect(fsd, &FollowStreamDialog::goToPacket, this, [=](int packet_num) {packet_list_->goToPacket(packet_num);});
-    fsd->addCodecs(text_codec_map_);
+    fsd->addCodecs();
     fsd->show();
     if (use_stream_index) {
         // If a specific conversation was requested, then ignore any previous

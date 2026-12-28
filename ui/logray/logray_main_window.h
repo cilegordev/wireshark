@@ -55,7 +55,6 @@
 
 #include <QMainWindow>
 #include <QPointer>
-#include <QTextCodec>
 
 #ifdef _WIN32
 # include <QTimer>
@@ -150,7 +149,6 @@ private:
     Ui::LograyMainWindow *main_ui_;
     CaptureFile capture_file_;
     QFont mono_font_;
-    QMap<QString, QTextCodec *> text_codec_map_;
     QWidget *previous_focus_;
     FileSetDialog *file_set_dialog_;
     QActionGroup *show_hide_actions_;
@@ -202,7 +200,6 @@ private:
     bool testCaptureFileClose(QString before_what, FileCloseContext context = Default);
     void captureStop();
 
-    void findTextCodecs();
 
     void initMainToolbarIcons();
     void initShowHideMainWidgets();

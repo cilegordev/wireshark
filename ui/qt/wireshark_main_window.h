@@ -55,7 +55,6 @@
 
 #include <QMainWindow>
 #include <QPointer>
-#include <QTextCodec>
 
 #ifdef _WIN32
 # include <QTimer>
@@ -157,7 +156,6 @@ private:
     Ui::WiresharkMainWindow *main_ui_;
     CaptureFile capture_file_;
     QFont mono_font_;
-    QMap<QString, QTextCodec *> text_codec_map_;
 #if defined(HAVE_LIBNL) && defined(HAVE_NL80211)
     WirelessFrame *wireless_frame_;
 #endif
@@ -214,7 +212,6 @@ private:
     bool testCaptureFileClose(QString before_what, FileCloseContext context = Default);
     void captureStop();
 
-    void findTextCodecs();
 
     void initMainToolbarIcons();
     void initShowHideMainWidgets();

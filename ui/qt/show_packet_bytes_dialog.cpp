@@ -27,7 +27,7 @@
 #include <QMenu>
 #include <QPrintDialog>
 #include <QPrinter>
-#include <QTextCodec>
+#include <ui/qt/utils/text_codec.h>
 #include <QTextStream>
 
 // To do:
@@ -81,7 +81,7 @@ ShowPacketBytesDialog::ShowPacketBytesDialog(QWidget &parent, CaptureFile &cf) :
     ui->cbShowAs->addItem(tr("JSON"), SHOW_JSON);
     ui->cbShowAs->addItem(tr("Raw"), SHOW_RAW);
     ui->cbShowAs->addItem(tr("Rust Array"), SHOW_RUSTARRAY);
-    // UTF-8 is guaranteed to exist as a QTextCodec
+    // UTF-8 is always supported
     ui->cbShowAs->addItem(tr("UTF-8"), SHOW_CODEC);
     ui->cbShowAs->addItem(tr("YAML"), SHOW_YAML);
     ui->cbShowAs->setCurrentIndex(ui->cbShowAs->findData(recent.gui_show_bytes_show));
@@ -110,16 +110,15 @@ ShowPacketBytesDialog::~ShowPacketBytesDialog()
     delete ui;
 }
 
-void ShowPacketBytesDialog::addCodecs(const QMap<QString, QTextCodec *> &codecMap)
+void ShowPacketBytesDialog::addCodecs()
 {
     ui->cbShowAs->blockSignals(true);
     // Make the combobox respect max visible items?
     //ui->cbShowAs->setStyleSheet("QComboBox { combobox-popup: 0;}");
     ui->cbShowAs->insertSeparator(ui->cbShowAs->count());
-    for (const auto &codec : codecMap) {
-        // This is already placed in the menu and handled separately
-        if (codec->name() != "US-ASCII" && codec->name() != "UTF-8")
-            ui->cbShowAs->addItem(tr(codec->name()), SHOW_CODEC);
+    const QStringList names = text_codec_names();
+    for (const QString &name : names) {
+        ui->cbShowAs->addItem(name, SHOW_CODEC);
     }
     ui->cbShowAs->blockSignals(false);
 }
@@ -782,13 +781,8 @@ void ShowPacketBytesDialog::updatePacketBytes(void)
 
     case SHOW_CODEC:
     {
-        // The QTextCodecs docs say that there's a flag to cause invalid
-        // characters to be replaced with null. It's unclear what happens
-        // in the default case; it might depend on the codec though it
-        // seems that in practice replacement characters are used.
-        QTextCodec *codec = QTextCodec::codecForName(ui->cbShowAs->currentText().toUtf8());
-        QByteArray ba(field_bytes_);
-        QString decoded = codec->toUnicode(ba);
+        // Invalid characters are shown as replacement characters.
+        QString decoded = text_codec_decode(field_bytes_, ui->cbShowAs->currentText());
         ui->tePacketBytes->setLineWrapMode(QTextEdit::WidgetWidth);
         ui->tePacketBytes->setPlainText(decoded);
         break;

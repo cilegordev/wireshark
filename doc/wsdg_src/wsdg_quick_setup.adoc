@@ -927,7 +927,7 @@ This guide assumes `paru` is being used.
 
 . Install Qt6:
 
-  paru -S mingw-w64-qt6-base mingw-w64-qt6-5compat mingw-w64-qt6-multimedia
+  paru -S mingw-w64-qt6-base mingw-w64-qt6-multimedia
 
 . Install optional dependencies:
 

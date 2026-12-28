@@ -47,7 +47,7 @@
 #include <QPrintDialog>
 #include <QPrinter>
 #include <QScrollBar>
-#include <QTextCodec>
+#include <ui/qt/utils/text_codec.h>
 
 // To do:
 // - Show text while tapping.
@@ -112,7 +112,7 @@ FollowStreamDialog::FollowStreamDialog(QWidget &parent, CaptureFile &cf, int pro
     cbcs->addItem(tr("EBCDIC"), SHOW_EBCDIC);
     cbcs->addItem(tr("Hex Dump"), SHOW_HEXDUMP);
     cbcs->addItem(tr("Raw"), SHOW_RAW);
-    // UTF-8 is guaranteed to exist as a QTextCodec
+    // UTF-8 is always supported
     cbcs->addItem(tr("UTF-8"), SHOW_CODEC);
     cbcs->addItem(tr("YAML"), SHOW_YAML);
     cbcs->setCurrentIndex(cbcs->findData(recent.gui_follow_show));
@@ -166,15 +166,14 @@ FollowStreamDialog::~FollowStreamDialog()
     resetStream(); // Frees payload
 }
 
-void FollowStreamDialog::addCodecs(const QMap<QString, QTextCodec *> &codecMap)
+void FollowStreamDialog::addCodecs()
 {
     // Make the combobox respect max visible items?
     //ui->cbCharset->setStyleSheet("QComboBox { combobox-popup: 0;}");
     ui->cbCharset->insertSeparator(ui->cbCharset->count());
-    for (const auto &codec : codecMap) {
-        // This is already in the menu and handled separately
-        if (codec->name() != "US-ASCII" && codec->name() != "UTF-8")
-            ui->cbCharset->addItem(tr(codec->name()), SHOW_CODEC);
+    const QStringList names = text_codec_names();
+    for (const QString &name : names) {
+        ui->cbCharset->addItem(name, SHOW_CODEC);
     }
 }
 
@@ -763,8 +762,7 @@ void FollowStreamDialog::showBuffer(QByteArray &buffer, size_t nchars, bool is_f
         // block sizes, e.g. transferring over TFTP, we would need to create
         // two stateful QTextDecoders, one for each direction, presumably in
         // on_cbCharset_currentIndexChanged()
-        QTextCodec *codec = QTextCodec::codecForName(ui->cbCharset->currentText().toUtf8());
-        addText(codec->toUnicode(buffer), is_from_server, packet_num);
+        addText(text_codec_decode(buffer, ui->cbCharset->currentText()), is_from_server, packet_num);
         break;
     }
 

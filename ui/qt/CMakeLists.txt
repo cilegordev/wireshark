@@ -89,6 +89,7 @@ set(WIRESHARK_UTILS_HEADERS
 	utils/rtp_audio_silence_generator.h
 	utils/stock_icon.h
 	utils/tango_colors.h
+	utils/text_codec.h
 	utils/variant_pointer.h
 	utils/wireshark_mime_data.h
 	utils/wireshark_zip_helper.h
@@ -358,6 +359,7 @@ set(WIRESHARK_UTILS_SRCS
 	utils/stock_icon.cpp
 	utils/wireshark_mime_data.cpp
 	utils/wireshark_zip_helper.cpp
+	utils/text_codec.cpp
 )
 
 set(WIRESHARK_MODEL_SRCS
@@ -812,7 +814,6 @@ add_library(qtui OBJECT
 if(USE_qt6)
 	target_link_libraries(qtui PUBLIC
 		Qt6::Widgets
-		Qt6::Core5Compat
 		Qt6::Concurrent
 		Qt6::PrintSupport
 	)

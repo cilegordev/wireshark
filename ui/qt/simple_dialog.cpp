@@ -27,7 +27,6 @@
 #include <QMessageBox>
 #include <QMutex>
 #include <QRegularExpression>
-#include <QTextCodec>
 
 /* Simple dialog function - Displays a dialog box with the supplied message
  * text.
@@ -217,7 +216,7 @@ SimpleDialog::SimpleDialog(QWidget *parent, ESD_TYPE_E type, int btn_mask, const
     //
     // On UN*X, who knows?  Assume the locale's encoding.
     //
-    message = QTextCodec::codecForLocale()->toUnicode(vmessage);
+    message = QString::fromLocal8Bit(vmessage);
 #endif
     g_free(vmessage);
 

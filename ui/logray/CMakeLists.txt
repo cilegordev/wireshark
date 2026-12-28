@@ -89,6 +89,7 @@ set(WIRESHARK_UTILS_HEADERS
 	${CMAKE_SOURCE_DIR}/ui/qt/utils/qt_ui_utils.h
 	${CMAKE_SOURCE_DIR}/ui/qt/utils/stock_icon.h
 	${CMAKE_SOURCE_DIR}/ui/qt/utils/tango_colors.h
+	${CMAKE_SOURCE_DIR}/ui/qt/utils/text_codec.h
 	${CMAKE_SOURCE_DIR}/ui/qt/utils/variant_pointer.h
 	${CMAKE_SOURCE_DIR}/ui/qt/utils/wireshark_mime_data.h
 	${CMAKE_SOURCE_DIR}/ui/qt/utils/wireshark_zip_helper.h
@@ -329,6 +330,7 @@ set(WIRESHARK_UTILS_SRCS
 	${CMAKE_SOURCE_DIR}/ui/qt/utils/stock_icon.cpp
 	${CMAKE_SOURCE_DIR}/ui/qt/utils/wireshark_mime_data.cpp
 	${CMAKE_SOURCE_DIR}/ui/qt/utils/wireshark_zip_helper.cpp
+	${CMAKE_SOURCE_DIR}/ui/qt/utils/text_codec.cpp
 )
 
 set (LOGRAY_UTILS_SRCS ${WIRESHARK_UTILS_SRCS})
@@ -745,7 +747,6 @@ target_include_directories(ui_logray
 if(USE_qt6)
 	target_link_libraries(ui_logray PUBLIC
 		Qt6::Widgets
-		Qt6::Core5Compat
 		Qt6::Concurrent
 		Qt6::PrintSupport
 	)

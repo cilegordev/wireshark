@@ -23,7 +23,6 @@
 #include <QLineEdit>
 #include <QPushButton>
 #include <QTextEdit>
-#include <QTextCodec>
 
 namespace Ui {
 class ShowPacketBytesDialog;
@@ -43,7 +42,7 @@ public:
     explicit ShowPacketBytesDialog(QWidget &parent, CaptureFile &cf);
     ~ShowPacketBytesDialog();
 
-    void addCodecs(const QMap<QString, QTextCodec *> &codecMap);
+    void addCodecs();
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event);

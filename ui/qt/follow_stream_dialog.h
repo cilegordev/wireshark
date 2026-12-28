@@ -27,7 +27,6 @@
 #include <QFile>
 #include <QMap>
 #include <QPushButton>
-#include <QTextCodec>
 
 namespace Ui {
 class FollowStreamDialog;
@@ -41,7 +40,7 @@ public:
     explicit FollowStreamDialog(QWidget &parent, CaptureFile &cf, int proto_id);
     ~FollowStreamDialog();
 
-    void addCodecs(const QMap<QString, QTextCodec *> &codecMap);
+    void addCodecs();
     bool follow(QString previous_filter = QString(), bool use_stream_index = false, unsigned stream_num = 0, unsigned sub_stream_num = 0);
 
 protected:

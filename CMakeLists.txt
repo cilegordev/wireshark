@@ -1319,7 +1319,6 @@ if(BUILD_wireshark OR BUILD_logray)
 				PrintSupport
 				Widgets
 				Concurrent
-				Core5Compat
 			OPTIONAL_COMPONENTS
 				DBus
 				Multimedia
