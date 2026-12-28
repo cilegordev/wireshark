@@ -4193,6 +4193,19 @@ if(BUILD_logray AND QT_FOUND AND NOT APPLE AND (NOT WIN32 OR USE_MSYSTEM))
 		RENAME org.wireshark.Logray.svg)
 endif()
 
+# Install the usbmon udev rules and the systemd-sysusers configuration.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+	set(UDEV_RULES_INSTALL_DIR "lib/udev/rules.d" CACHE STRING "Directory for udev rules")
+	set(SYSUSERS_INSTALL_DIR "lib/sysusers.d" CACHE STRING "Directory for sysusers.d files")
+	install(FILES resources/freedesktop/90-wireshark-usbmon.rules
+		DESTINATION "${UDEV_RULES_INSTALL_DIR}"
+	)
+	install(FILES resources/freedesktop/wireshark.sysusers
+		DESTINATION "${SYSUSERS_INSTALL_DIR}"
+		RENAME wireshark.conf
+	)
+endif()
+
 install(FILES "${CMAKE_BINARY_DIR}/resources/wireshark.pc"
 	DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig
 	COMPONENT "Development"
